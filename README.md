@@ -13,12 +13,18 @@ Para ejecutar este laboratorio, necesitas tener instalado:
    ```bash
    git clone [https://github.com/tu-usuario/nombre-del-repo.git](https://github.com/tu-usuario/nombre-del-repo.git)
    cd nombre-del-repo
-2. **Levantar los contenedores**
+2. **Crear carpeta certs y certificados**
+   Crear una carpeta **certs** dentro de **https_server**
+   Para el servidor HTTPS, necesitamos generar nuestros propios certificados autofirmados
+   Ejecutar :
+   ```bash
+   openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out server.crt
+3. **Levantar los contenedores**
    docker-compose up -d --build
    Acceder a la web con http://localhost:8080 - https://localhost:8443
-3. **Realizar analisis con Wireshark**
+4. **Realizar analisis con Wireshark**
    Utilizar un filtro por http , para que aparezcan todos los resultado referidos a este protocolo
    Luego utilizar un filtrado por tls para recibir los resultados de la web con https
 
-4. **Limpieza del entorno**
+5. **Limpieza del entorno**
    docker-compose down
