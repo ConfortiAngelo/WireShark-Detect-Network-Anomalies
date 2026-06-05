@@ -20,11 +20,13 @@ Para ejecutar este laboratorio, necesitas tener instalado:
    ```bash
    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out server.crt
 3. **Levantar los contenedores**
+   ```bash
    docker-compose up -d --build
    Acceder a la web con http://localhost:8080 - https://localhost:8443
-4. **Realizar analisis con Wireshark**
+5. **Realizar analisis con Wireshark**
    Utilizar un filtro por http , para que aparezcan todos los resultado referidos a este protocolo
    Luego utilizar un filtrado por tls para recibir los resultados de la web con https
 
-5. **Limpieza del entorno**
+6. **Limpieza del entorno**
+   ```bash
    docker-compose down
