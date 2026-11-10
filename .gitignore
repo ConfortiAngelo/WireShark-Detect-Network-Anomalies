@@ -1,0 +1,8 @@
+# TLS material is generated locally (see README). Never commit private keys.
+https_server/certs/
+*.key
+*.pem
+*.crt
+# Packet captures may contain credentials
+*.pcap
+*.pcapng

@@ -1,13 +1,11 @@
-version : "3.8"
-services: 
+services:
   http-web:
     build: ./http_server
     ports:
-      - "8080:80" 
-    container_name : servidor-victima-http
+      - "127.0.0.1:8080:80"
+    container_name: victim-http
   https-web:
     build: ./https_server
     ports:
-      - "8443:443"
-    container_name : servidor-victima-https
-  
+      - "127.0.0.1:8443:443"
+    container_name: victim-https
